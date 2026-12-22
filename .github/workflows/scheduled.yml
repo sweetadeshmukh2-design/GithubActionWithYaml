@@ -36,3 +36,13 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew clean test
+          
+      - name: Upload Test Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nightly-Regression-Reports
+          path: |
+            build/reports/tests/test/
+            build/test-results/test/
+          if-no-files-found: warn
