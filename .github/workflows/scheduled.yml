@@ -1,6 +1,9 @@
 name: Run TestNG Automation Tests
 
 on:
+  schedule:
+    # Runs every night at 12:00 AM IS
+    - cron: '30 18 * * *'
   push:
     branches:
       - main
