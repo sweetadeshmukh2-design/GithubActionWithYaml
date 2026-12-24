@@ -1,0 +1,54 @@
+
+pipeline {
+    agent any
+
+    tools {
+        jdk 'JDK21'
+    }
+
+    stages {
+
+        stage('Checkout GitHub Repository') {
+            steps {
+                echo 'Checking out GitHub repository...'
+
+                git branch: 'main',
+                    url: 'https://github.com/USERNAME/REPOSITORY.git'
+            }
+        }
+
+        stage('Verify Java and Gradle') {
+            steps {
+                bat 'java -version'
+                bat 'gradlew.bat --version'
+            }
+        }
+
+        stage('Build Project') {
+            steps {
+                bat 'gradlew.bat clean build -x test'
+            }
+        }
+
+        stage('Run TestNG Tests') {
+            steps {
+                bat 'gradlew.bat test'
+            }
+        }
+    }
+
+    post {
+        always {
+            junit allowEmptyResults: true,
+                  testResults: '**/build/test-results/test/*.xml'
+        }
+
+        success {
+            echo 'Pipeline completed successfully!'
+        }
+
+        failure {
+            echo 'Pipeline execution failed. Check Console Output.'
+        }
+    }
+}
