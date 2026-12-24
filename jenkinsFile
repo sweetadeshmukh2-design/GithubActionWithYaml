@@ -13,7 +13,7 @@ pipeline {
                 echo 'Checking out GitHub repository...'
 
                 git branch: 'main',
-                    url: 'https://github.com/USERNAME/REPOSITORY.git'
+                    url: 'https://github.com/sweetadeshmukh2-design/GithubActionWithyaml.git'
             }
         }
 
