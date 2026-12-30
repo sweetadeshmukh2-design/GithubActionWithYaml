@@ -8,7 +8,7 @@ import org.testng.annotations.Test;
 
 public class TextBoxTest extends BaseTest {
 
-    @Test(priority = 1)
+    @Test(groups = {"smoke", "regression"})
     public void verifyFullNameSubmission() {
 
         TextBoxPage page = new TextBoxPage(driver);
@@ -29,7 +29,7 @@ public class TextBoxTest extends BaseTest {
         );
     }
 
-    @Test(priority = 2)
+    @Test(groups = {"regression"})
     public void verifyEmailSubmission() {
 
         TextBoxPage page = new TextBoxPage(driver);
