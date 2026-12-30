@@ -19,11 +19,20 @@ dependencies {
     testImplementation 'org.testng:testng:7.10.2'
 }
 
-test {
-    useTestNG() {
-        suites 'testng.xml'
-    }
+tasks.named('test', Test) {
+
+    useTestNG()
+
+    def selectedSuite =
+            project.findProperty('suite') ?: 'regression'
+
+    options.suites(
+            "src/test/resources/${selectedSuite}.xml"
+    )
+
     testLogging {
-        events "PASSED", "FAILED","SKIPPED"
+        events "passed", "skipped", "failed"
+        exceptionFormat "full"
+        showStandardStreams = true
     }
 }
